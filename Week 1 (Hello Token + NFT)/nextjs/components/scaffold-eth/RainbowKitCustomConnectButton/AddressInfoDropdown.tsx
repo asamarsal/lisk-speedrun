@@ -71,23 +71,43 @@ export const AddressInfoDropdown = ({
                 <span className=" whitespace-nowrap">Copy address</span>
               </div>
             ) : (
-              <CopyToClipboard
-                text={checkSumAddress}
-                onCopy={() => {
-                  setAddressCopied(true);
-                  setTimeout(() => {
-                    setAddressCopied(false);
-                  }, 800);
+              <button
+                type="button"
+                className="btn-sm !rounded-xl flex gap-3 py-3 bg-transparent border-none p-0"
+                aria-label="Copy address"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(checkSumAddress);
+                    setAddressCopied(true);
+                    setTimeout(() => {
+                      setAddressCopied(false);
+                    }, 800);
+                  } catch (err) {
+                    // fallback for older browsers
+                    const textArea = document.createElement("textarea");
+                    textArea.value = checkSumAddress;
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    try {
+                      document.execCommand("copy");
+                      setAddressCopied(true);
+                      setTimeout(() => {
+                        setAddressCopied(false);
+                      }, 800);
+                    } catch (error) {
+                      // handle error if needed
+                    }
+                    document.body.removeChild(textArea);
+                  }
                 }}
               >
-                <div className="btn-sm !rounded-xl flex gap-3 py-3">
-                  <DocumentDuplicateIcon
-                    className="text-xl font-normal h-6 w-4 cursor-pointer ml-2 sm:ml-0"
-                    aria-hidden="true"
-                  />
-                  <span className=" whitespace-nowrap">Copy address</span>
-                </div>
-              </CopyToClipboard>
+                <DocumentDuplicateIcon
+                  className="text-xl font-normal h-6 w-4 cursor-pointer ml-2 sm:ml-0"
+                  aria-hidden="true"
+                />
+                <span className=" whitespace-nowrap">Copy address</span>
+              </button>
             )}
           </li>
           <li className={selectingNetwork ? "hidden" : ""}>

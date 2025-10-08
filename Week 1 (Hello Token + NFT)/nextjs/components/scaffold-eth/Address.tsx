@@ -116,20 +116,44 @@ export const Address = ({ address, disableAddressLink, format, size = "base" }: 
           aria-hidden="true"
         />
       ) : (
-        <CopyToClipboard
-          text={checkSumAddress}
-          onCopy={() => {
-            setAddressCopied(true);
-            setTimeout(() => {
-              setAddressCopied(false);
-            }, 800);
+        <button
+          type="button"
+          className="ml-1.5 text-xl font-normal text-sky-600 h-5 w-5 cursor-pointer bg-transparent border-none p-0"
+          aria-label="Copy address"
+          onClick={async () => {
+            if (checkSumAddress) {
+              try {
+                await navigator.clipboard.writeText(checkSumAddress);
+                setAddressCopied(true);
+                setTimeout(() => {
+                  setAddressCopied(false);
+                }, 800);
+              } catch (err) {
+                // fallback for older browsers
+                const textArea = document.createElement("textarea");
+                textArea.value = checkSumAddress;
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                  document.execCommand("copy");
+                  setAddressCopied(true);
+                  setTimeout(() => {
+                    setAddressCopied(false);
+                  }, 800);
+                } catch (error) {
+                  // handle error if needed
+                }
+                document.body.removeChild(textArea);
+              }
+            }
           }}
         >
           <DocumentDuplicateIcon
-            className="ml-1.5 text-xl font-normal text-sky-600 h-5 w-5 cursor-pointer"
+            className="h-5 w-5"
             aria-hidden="true"
           />
-        </CopyToClipboard>
+        </button>
       )}
     </div>
   );
