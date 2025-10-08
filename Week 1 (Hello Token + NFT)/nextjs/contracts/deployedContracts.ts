@@ -7,7 +7,7 @@ import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 const deployedContracts = {
   4202: {
     BuyMeACoffee: {
-      address: "0xA49da50B18a6F5F6347fFd0261997536c428AD1F",
+      address: "0x3Ab602A335EeBED562Fc3eA0989C28ed8D8c40a4",
       abi: [
         {
           inputs: [],
@@ -286,7 +286,7 @@ const deployedContracts = {
       inheritedFunctions: {},
     },
     MyNFT: {
-      address: "0x892b8B0DBA9c9eC0Fb885A0783f55d45496dAbd5",
+      address: "0x45ef6fDE08E76B3E4370919E06BA352F6330854c",
       abi: [
         {
           inputs: [],
@@ -666,7 +666,7 @@ const deployedContracts = {
       },
     },
     MyToken: {
-      address: "0xe89256a8f2C6a9f214bbf6E58af9977dc477d065",
+      address: "0xE6A609d4F3409B24daC9254Aa2bb35C28410DA68",
       abi: [
         {
           inputs: [],
@@ -959,7 +959,7 @@ const deployedContracts = {
       },
     },
     VNDToken: {
-      address: "0xFAB484e78053e3FE88351A6a8A9dD545bb6a41ff",
+      address: "0xb399313a1EB2FADe55Dc2D8886BF533bBcc5CFC9",
       abi: [
         {
           inputs: [],
