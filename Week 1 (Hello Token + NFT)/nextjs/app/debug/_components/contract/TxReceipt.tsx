@@ -1,5 +1,4 @@
 import { useState } from "react";
-const CopyToClipboard = require("react-copy-to-clipboard").default;
 import { TransactionReceipt } from "viem";
 import { CheckCircleIcon, DocumentDuplicateIcon } from "@heroicons/react/24/outline";
 import { displayTxResult } from "~~/app/debug/_components/contract";
@@ -18,20 +17,25 @@ export const TxReceipt = (
             aria-hidden="true"
           />
         ) : (
-          <CopyToClipboard
-            text={displayTxResult(txResult) as string}
-            onCopy={() => {
-              setTxResultCopied(true);
-              setTimeout(() => {
-                setTxResultCopied(false);
-              }, 800);
+          <button
+            type="button"
+            onClick={() => {
+              if (navigator.clipboard) {
+                navigator.clipboard.writeText(displayTxResult(txResult) as string);
+                setTxResultCopied(true);
+                setTimeout(() => {
+                  setTxResultCopied(false);
+                }, 800);
+              }
             }}
+            className="p-0 bg-transparent border-none"
+            aria-label="Copy transaction result"
           >
             <DocumentDuplicateIcon
               className="ml-1.5 text-xl font-normal text-sky-600 h-5 w-5 cursor-pointer"
               aria-hidden="true"
             />
-          </CopyToClipboard>
+          </button>
         )}
       </div>
       <div className="flex-wrap collapse collapse-arrow">
