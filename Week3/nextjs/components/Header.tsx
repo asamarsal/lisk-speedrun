@@ -13,7 +13,6 @@ import {
 } from "~~/components/scaffold-eth";
 import { useOutsideClick } from "~~/hooks/scaffold-eth";
 import { cn } from "~~/utils/cn";
-import { CheckIcon } from "@heroicons/react/24/solid";
 
 type HeaderMenuLink = {
   label: string;
