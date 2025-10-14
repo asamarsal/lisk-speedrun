@@ -12,11 +12,19 @@ import { decodeTransactionData, getFunctionDetails } from "~~/utils/scaffold-eth
 import { replacer } from "~~/utils/scaffold-eth/common";
 
 type PageProps = {
-  params: { txHash?: Hash };
+  params: Promise<{ txHash?: Hash }>;
 };
 const TransactionPage: NextPage<PageProps> = ({ params }: PageProps) => {
   const client = usePublicClient({ chainId: hardhat.id });
-  const txHash = params?.txHash as Hash;
+  const [txHash, setTxHash] = useState<Hash>();
+
+  useEffect(() => {
+    const fetchParams = async () => {
+      const { txHash: hash } = await params;
+      setTxHash(hash);
+    };
+    fetchParams();
+  }, [params]);
   const router = useRouter();
   const [transaction, setTransaction] = useState<Transaction>();
   const [receipt, setReceipt] = useState<TransactionReceipt>();

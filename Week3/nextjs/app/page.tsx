@@ -16,15 +16,28 @@ import {
 
 const liskSepolia = defineChain({
   id: 4202,
-  name: "Lisk Sepolia",
+  network: "lisk-sepolia",
+  name: "Lisk Sepolia Testnet",
   nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
   rpcUrls: {
-    default: { http: ["https://rpc.sepolia-api.lisk.com"] },
-    public:  { http: ["https://rpc.sepolia-api.lisk.com"] },
+    default: {
+      http: ["https://rpc.sepolia-api.lisk.com"],
+    },
+    public: {
+      http: ["https://rpc.sepolia-api.lisk.com"],
+    },
   },
   blockExplorers: {
-    default: { name: "Blockscout", url: "https://sepolia-blockscout.lisk.com" },
+    blockscout: {
+      name: "Blockscout",
+      url: "https://sepolia-blockscout.lisk.com",
+    },
+    default: {
+      name: "Blockscout",
+      url: "https://sepolia-blockscout.lisk.com",
+    },
   },
+  testnet: true,
 });
 
 const erc20Abi = [
