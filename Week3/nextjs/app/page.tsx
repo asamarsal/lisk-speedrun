@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { NextPage } from "next";
 import { useEffect, useState } from "react";
 import { useAccount, useWalletClient } from "wagmi";
@@ -12,7 +11,6 @@ import {
   createPublicClient,
   http,
   defineChain,
-  formatUnits,
   type Address as AddressType,
 } from "viem";
 
@@ -110,7 +108,7 @@ const Home: NextPage = () => {
 
   const [recipient, setRecipient] = useState<string>("");
   const [amountStr, setAmountStr] = useState<string>("");
-  const [tokenDecimals, setTokenDecimals] = useState<number>(18);
+  const [tokenDecimals] = useState<number>(18);
   const { data: walletClient } = useWalletClient();
 
 
