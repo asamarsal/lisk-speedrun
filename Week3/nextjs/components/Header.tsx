@@ -56,7 +56,7 @@ export const HeaderMenuLinks = () => {
               href={href}
               passHref
               className={cn(
-                "relative flex items-center justify-between px-4 py-2 text-sm transition-colors duration-200",
+                "relative flex items-center justify-between px-2 py-2 text-sm transition-colors duration-200",
                 isActive ? "bg-base-100 primary-content" : "text-slate-400",
               )}
             >
